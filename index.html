@@ -1,116 +1,367 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="黄叶菁的个人主页 —— 复旦大学国际商务专业，关注数据与分析。">
   <title>黄叶菁 · 个人主页</title>
   <style>
     :root {
-      --ink: #1f2937;
-      --muted: #6b7280;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
-      --bg: #f9fafb;
-      --card: #ffffff;
-      --line: #e5e7eb;
+      --navy: #16294a;
+      --navy-soft: #2b4470;
+      --cream: #f7f3e9;
+      --paper: #fffdf8;
+      --ink: #1d2738;
+      --muted: #5d6678;
+      --line: #ddd6c8;
+      --line-strong: #c6bda9;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      margin: 0;
+      background: var(--cream);
       color: var(--ink);
-      line-height: 1.7;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                   "Source Han Sans SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-    header {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #fff;
-      padding: 72px 20px 64px;
+
+    .page {
+      width: min(100% - 2.5rem, 860px);
+      margin: 0 auto;
+      padding: 4.5rem 0 3rem;
+    }
+
+    /* ---------- 页首 ---------- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid var(--line);
     }
+
     .avatar {
-      width: 92px; height: 92px; border-radius: 50%;
-      background: rgba(255,255,255,.18);
-      border: 3px solid rgba(255,255,255,.5);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 38px; margin: 0 auto 18px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.14), transparent 55%),
+        var(--navy);
+      color: var(--cream);
+      border: 1px solid var(--navy-soft);
+      box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--line);
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: 2.6rem;
+      line-height: 1;
+      user-select: none;
     }
-    header h1 { font-size: 32px; letter-spacing: 1px; }
-    header p { opacity: .9; margin-top: 8px; font-size: 16px; }
-    main { padding: 36px 0 60px; }
+
+    h1 {
+      margin: 1.6rem 0 0.35rem;
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+    }
+
+    .subtitle .dot {
+      display: inline-block;
+      margin: 0 0.55em;
+      color: var(--line-strong);
+    }
+
+    /* ---------- 通用区块 ---------- */
     section {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 26px 28px;
-      margin-bottom: 20px;
+      padding: 2.75rem 0 0;
     }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
     h2 {
-      font-size: 20px; color: var(--accent);
-      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+      margin: 0;
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+      white-space: nowrap;
     }
-    p, li { color: var(--ink); }
-    ul { list-style: none; }
-    ul li {
-      padding: 8px 0 8px 26px; position: relative; border-bottom: 1px dashed var(--line);
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
     }
-    ul li:last-child { border-bottom: none; }
-    ul li::before {
-      content: "✦"; color: var(--accent); position: absolute; left: 0;
+
+    .eyebrow {
+      margin: 0 0 0.55rem;
+      color: var(--navy-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
     }
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .tag {
-      background: var(--accent-soft); color: var(--accent);
-      padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+
+    .about p {
+      margin: 0;
+      max-width: 46rem;
+      color: #37404f;
+      font-size: 1.02rem;
+      line-height: 1.9;
     }
-    footer { text-align: center; color: var(--muted); padding: 28px 20px 40px; font-size: 14px; }
-    a { color: var(--accent); text-decoration: none; }
+
+    .about strong {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* ---------- 标签 ---------- */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.6rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 0.34rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--navy-soft);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+    }
+
+    /* ---------- 课程项目 ---------- */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.35rem 1.3rem 1.45rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--navy);
+      border-radius: 2px;
+    }
+
+    .card-index {
+      margin-bottom: 0.8rem;
+      color: var(--line-strong);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+    }
+
+    .card h3 {
+      margin: 0 0 0.55rem;
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      line-height: 1.55;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    /* ---------- 页脚 ---------- */
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .contact .label {
+      color: var(--line-strong);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .contact a {
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+    }
+
+    .contact a:focus-visible {
+      outline: 2px solid var(--navy-soft);
+      outline-offset: 3px;
+    }
+
+    .motto {
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      color: var(--navy);
+      letter-spacing: 0.1em;
+    }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 720px) {
+      .projects {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 2rem, 860px);
+        padding: 3rem 0 2.25rem;
+      }
+
+      .hero {
+        align-items: flex-start;
+        text-align: left;
+        padding-bottom: 2.25rem;
+      }
+
+      .avatar {
+        width: 92px;
+        height: 92px;
+        font-size: 2.1rem;
+      }
+
+      h1 {
+        letter-spacing: 0.08em;
+      }
+
+      section {
+        padding-top: 2.25rem;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="avatar">🌿</div>
-    <h1>黄叶菁</h1>
-    <p>复旦大学 · 国际商务专业 · 热爱生活的学习者</p>
-  </header>
+  <main class="page">
+    <header class="hero">
+      <div class="avatar" role="img" aria-label="圆形头像占位">黄</div>
+      <h1>黄叶菁</h1>
+      <p class="subtitle">
+        国际商务专业<span class="dot" aria-hidden="true">·</span>复旦大学
+      </p>
+    </header>
 
-  <main class="wrap">
-    <section>
-      <h2>👋 关于我</h2>
-      <p>你好！我是黄叶菁，来自上海，目前在复旦大学学习国际商务。
-      我喜欢把课堂上学到的知识用到真实的项目里，也在探索大模型与人工智能如何改变我们的学习与工作方式。</p>
-    </section>
+    <section class="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title">关于我</h2>
+      </div>
+      <p>
+        就读于复旦大学国际商务专业，关注<strong>数据与分析</strong>。
+        习惯从问题出发，用数据和逻辑拆解现象，
+        喜欢把抽象概念变成可验证的结论。
+      </p>
 
-    <section>
-      <h2>📚 我正在学习</h2>
-      <ul>
-        <li>国际商务：跨文化沟通、国际贸易与全球市场</li>
-        <li>大模型应用：学会使用 AI 工具，让 agent 帮我写代码、做项目</li>
-        <li>编程基础：从零开始，一步一步把网页发布到公网</li>
+      <ul class="tags" aria-label="技能与兴趣">
+        <li>Python</li>
+        <li>数据分析</li>
+        <li>经济学</li>
+        <li>可视化</li>
+        <li>游泳</li>
+        <li>跳舞</li>
       </ul>
     </section>
 
-    <section>
-      <h2>🏊 我的爱好</h2>
-      <div class="tags">
-        <span class="tag">游泳</span>
-        <span class="tag">跳舞</span>
-        <span class="tag">旅行</span>
-        <span class="tag">摄影</span>
+    <section aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">课程项目</h2>
+      </div>
+
+      <div class="projects">
+        <article class="card">
+          <span class="card-index" aria-hidden="true">01</span>
+          <h3>国际贸易数据分析</h3>
+          <p>整理贸易流数据，比较不同市场的进出口结构，并用图表呈现主要发现。</p>
+        </article>
+
+        <article class="card">
+          <span class="card-index" aria-hidden="true">02</span>
+          <h3>消费行为数据练习</h3>
+          <p>基于公开问卷数据完成清洗与描述性统计，尝试解释消费偏好的差异。</p>
+        </article>
+
+        <article class="card">
+          <span class="card-index" aria-hidden="true">03</span>
+          <h3>宏观经济指标可视化</h3>
+          <p>选取一组宏观经济指标，用简洁的可视化作品讲述阶段性的经济变化。</p>
+        </article>
       </div>
     </section>
 
-    <section>
-      <h2>🎯 这个小站</h2>
-      <p>这是我的第一个公网网页，作为「学会使用大模型」课程的作业。
-      它由一个代码仓库托管，并部署在公网上——以后三次作业都会以它为家。欢迎来看看！</p>
-    </section>
+    <footer>
+      <div class="contact">
+        <span class="label">Email</span>
+        <a href="mailto:your.email@example.com">your.email@example.com</a>
+      </div>
+      <p class="motto">保持好奇，持续动手</p>
+    </footer>
   </main>
-
-  <footer>
-    © 2026 黄叶菁 · 用♥和 AI 一起完成
-  </footer>
 </body>
 </html>
